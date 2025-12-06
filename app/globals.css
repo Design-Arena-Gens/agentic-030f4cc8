@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background-color: theme("colors.midnight");
+  color: theme("colors.neon.cyan");
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.1), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(251, 113, 133, 0.1), transparent 40%),
+    theme("colors.midnight");
+  font-family: theme("fontFamily.sans");
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-lg;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.4), rgba(251, 113, 133, 0.4), rgba(190, 242, 100, 0.4));
+  z-index: -1;
+  filter: blur(6px);
+  opacity: 0.8;
+}
